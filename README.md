@@ -3,6 +3,8 @@
 | File | What it is |
 |---|---|
 | `zsh/zshrc` | My `~/.zshrc` |
+| `git/gitconfig` | My `~/.gitconfig` |
+| `git/ignore` | Global gitignore (`~/.config/git/ignore`) |
 | `shared/big-cleanup.sh` | Clears regenerable dev/app caches for the current user. Run `--help` for options. |
 | `shared/disk-space-warning.zsh` | Prints a disk-space summary when a shell starts, and warns when space is low. |
 
@@ -13,7 +15,7 @@ git clone https://github.com/codypotter/dotfiles ~/Projects/dotfiles
 ~/Projects/dotfiles/install.sh
 ```
 
-This symlinks the two shared scripts into `/Users/Shared` so every account on the Mac can use them, and links `~/.zshrc` for the repo owner.
+This symlinks the two shared scripts into `/Users/Shared` so every account on the Mac can use them, and links the zsh and git config for the repo owner.
 
 ## Other accounts on the same Mac
 

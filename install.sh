@@ -24,7 +24,10 @@ link shared/disk-space-warning.zsh /Users/Shared/disk-space-warning.zsh
 
 # zsh/zshrc is the repo owner's personal config; other accounts just source the shared summary.
 if [[ "$(id -un)" == "$(stat -f %Su "$DOTFILES")" ]]; then
-  link zsh/zshrc "$HOME/.zshrc"
+  mkdir -p "$HOME/.config/git"
+  link zsh/zshrc     "$HOME/.zshrc"
+  link git/gitconfig "$HOME/.gitconfig"
+  link git/ignore    "$HOME/.config/git/ignore"
 else
   echo "skipping   ~/.zshrc (not $(stat -f %Su "$DOTFILES")); add this line to your own ~/.zshrc instead:"
   echo "           [ -r /Users/Shared/disk-space-warning.zsh ] && source /Users/Shared/disk-space-warning.zsh"
