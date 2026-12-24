@@ -1,0 +1,18 @@
+# Terminal colors
+export TERM="xterm-256color"
+export COLORTERM="truecolor"
+
+# starship command line init
+eval "$(starship init zsh)"
+
+export GOPATH="$HOME/go"; export GOROOT="$HOME/.go"; export PATH="$GOPATH/bin:$PATH"; # g-install: do NOT edit, see https://github.com/stefanmaric/g
+
+ZSH_DISABLE_COMPFIX=true
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+unset ZSH_DISABLE_COMPFIX
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+[ -r /Users/Shared/disk-space-warning.zsh ] && source /Users/Shared/disk-space-warning.zsh
