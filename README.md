@@ -79,7 +79,9 @@ First Colima start in each account, with the Docker disk capped at 60 GiB: `coli
 
 ## Claude Code sandbox
 
-[`claude/settings.example.json`](claude/settings.example.json) runs Claude Code's shell commands in a sandbox. They can't read or write my home folder outside `~/Projects`, and SSH, AWS and other credential files are blocked explicitly. It also denies the `security` command that reads Keychain passwords.
+[`claude/settings.example.json`](claude/settings.example.json) runs Claude Code's shell commands in a sandbox. By default, they can't read or write my home folder outside `~/Projects`, and SSH, AWS and other credential files are blocked explicitly. It also denies the `security` command that reads Keychain passwords.
+
+It's a guardrail, not a guarantee: Claude can still ask to run a command outside the sandbox, so read those requests before approving them, especially in auto mode, where an automated check may approve them for you.
 
 To use it, merge it into `~/.claude/settings.json` and change `~/Projects` to wherever your code lives. Copy it instead of symlinking it: sandboxed commands can write to `~/Projects`, so a linked file there could be edited to loosen its own rules.
 
