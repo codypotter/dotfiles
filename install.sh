@@ -3,6 +3,21 @@
 set -euo pipefail
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 
+# This links my personal git identity, so stop before touching anything if it isn't me.
+OWNER_EMAIL="me@codypotter.com"
+email="$(git config --get user.email || true)"
+if [[ "$email" != "$OWNER_EMAIL" ]]; then
+  {
+    echo "warning: these are Cody's dotfiles, and your git email is '${email:-not set}'."
+    echo "Installing them would make your commits look like Cody's. Nothing was changed."
+    echo "Copy the scripts you want from shared/ instead."
+    echo
+    echo "Actually Cody, on a new Mac? Run this, then try again:"
+    echo "  git config --global user.email $OWNER_EMAIL"
+  } >&2
+  exit 1
+fi
+
 link() {
   local src="$DOTFILES/$1" dest=$2
   if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then

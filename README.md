@@ -41,7 +41,7 @@ Dry run: nothing was deleted.
 
 ## Install
 
-> **Not me?** Copy the scripts you want instead of running `install.sh`. It also links my `.zshrc` and `.gitconfig`, so your commits would use my name and email.
+> **Not me?** Copy the scripts you want instead of running `install.sh`. It links my `.zshrc` and `.gitconfig`, so it exits without changing anything unless your git email is mine. (Me, on a new Mac: run `git config --global user.email me@codypotter.com` first.)
 
 ```bash
 git clone https://github.com/codypotter/dotfiles ~/Projects/dotfiles
