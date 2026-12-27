@@ -37,6 +37,7 @@ Dry run: nothing was deleted.
 | `shared/big-cleanup.sh` | Clears regenerable dev/app caches for the current user. Run `--help` for options. |
 | `shared/disk-space-warning.zsh` | Prints a disk-space summary when a shell starts, and warns when space is low. |
 | `shared/colima-on-ssd.zsh` | Keeps Colima's VM and Docker data on the SSD's `Dev` volume. |
+| `claude/settings.example.json` | Claude Code settings that keep its shell commands in a sandbox. Copied by hand, not linked. |
 | `shared/runner-cleanup.plist` | Runs the cleanup weekly (Sunday 4am) as the `runner` account. |
 
 ## Install
@@ -75,6 +76,12 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/local.runner-cleanup.plis
 ```
 
 First Colima start in each account, with the Docker disk capped at 60 GiB: `colima start --cpus 4 --memory 4 --disk 60`
+
+## Claude Code sandbox
+
+[`claude/settings.example.json`](claude/settings.example.json) runs Claude Code's shell commands in a sandbox. They can't read or write my home folder outside `~/Projects`, and SSH, AWS and other credential files are blocked explicitly. It also denies the `security` command that reads Keychain passwords.
+
+To use it, merge it into `~/.claude/settings.json` and change `~/Projects` to wherever your code lives. Copy it instead of symlinking it: sandboxed commands can write to `~/Projects`, so a linked file there could be edited to loosen its own rules.
 
 ## License
 
