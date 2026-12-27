@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Clears regenerable dev/app caches for the CURRENT macOS user. Run once per account.
 #
-#   big-cleanup.sh               clean caches (safe: everything here re-downloads or rebuilds)
+#   big-cleanup.sh               clean caches that re-download or rebuild. If Colima is running, also
+#                                removes stopped containers (and any data inside them) and unused images
 #   big-cleanup.sh --dry-run     show what would be removed and how big it is
-#   big-cleanup.sh --deep        also: docker volumes, Playwright browsers, JetBrains caches,
-#                                cargo registry, runner tool cache, Trash
+#   big-cleanup.sh --deep        also: unused anonymous Docker volumes (named ones are kept), Playwright
+#                                browsers, JetBrains caches, cargo registry, runner tool cache, Trash
 #   big-cleanup.sh --nuke-colima delete the Colima VM and its Docker data disk entirely
 #   big-cleanup.sh --skip-if-ci-busy  do nothing if a GitHub Actions job is running (for scheduled runs)
 set -uo pipefail

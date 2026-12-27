@@ -1,5 +1,34 @@
 # dotfiles
 
+My macOS setup. The most reusable part is [`big-cleanup.sh`](shared/big-cleanup.sh), which clears developer and app caches, skips apps that are open, and gives the space Colima's Docker disk no longer needs back to macOS.
+
+```console
+$ ./shared/big-cleanup.sh --dry-run
+Cleaning caches for you (dry run)
+
+== Node / JS ==
+  would remove   176M  /Users/you/.npm/_cacache
+  would remove    24M  /Users/you/.nvm/.cache
+
+== Homebrew ==
+  would remove    82M  /Users/you/Library/Caches/Homebrew
+  would run: brew cleanup --prune=all -s
+
+== Apps and browsers ==
+  skipping Firefox.app caches (app is running; quit it and re-run to clear)
+  would remove   284M  /Users/you/Library/Application Support/Code/CachedExtensionVSIXs
+...
+Dry run: nothing was deleted.
+```
+
+**Run it with `--dry-run` first.** Without that flag it deletes things:
+
+- If Colima is running, a normal run also deletes stopped containers, including any data inside them, and unused images.
+- `--deep` also empties the Trash and deletes unused anonymous Docker volumes. Named volumes are kept.
+- `--nuke-colima` deletes the Colima VM and all of its Docker data, including named volumes.
+
+## What's here
+
 | File | What it is |
 |---|---|
 | `zsh/zshrc` | My `~/.zshrc` |
@@ -12,12 +41,14 @@
 
 ## Install
 
+> **Not me?** Copy the scripts you want instead of running `install.sh`. It also links my `.zshrc` and `.gitconfig`, so your commits would use my name and email.
+
 ```bash
 git clone https://github.com/codypotter/dotfiles ~/Projects/dotfiles
 ~/Projects/dotfiles/install.sh
 ```
 
-This symlinks the two shared scripts into `/Users/Shared` so every account on the Mac can use them, and links the zsh and git config for the repo owner.
+This symlinks the shared scripts into `/Users/Shared` so every account on the Mac can use them, and links the zsh and git config for the repo owner.
 
 ## Other accounts on the same Mac
 
@@ -44,3 +75,7 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/local.runner-cleanup.plis
 ```
 
 First Colima start in each account, with the Docker disk capped at 60 GiB: `colima start --cpus 4 --memory 4 --disk 60`
+
+## License
+
+[MIT](LICENSE)
