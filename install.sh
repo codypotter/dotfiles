@@ -21,6 +21,7 @@ link() {
 
 link shared/big-cleanup.sh         /Users/Shared/big-cleanup.sh
 link shared/disk-space-warning.zsh /Users/Shared/disk-space-warning.zsh
+link shared/colima-on-ssd.zsh      /Users/Shared/colima-on-ssd.zsh
 
 # zsh/zshrc is the repo owner's personal config; other accounts just source the shared summary.
 if [[ "$(id -un)" == "$(stat -f %Su "$DOTFILES")" ]]; then

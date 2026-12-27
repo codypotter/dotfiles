@@ -6,15 +6,17 @@
 #   big-cleanup.sh --deep        also: docker volumes, Playwright browsers, JetBrains caches,
 #                                cargo registry, runner tool cache, Trash
 #   big-cleanup.sh --nuke-colima delete the Colima VM and its Docker data disk entirely
+#   big-cleanup.sh --skip-if-ci-busy  do nothing if a GitHub Actions job is running (for scheduled runs)
 set -uo pipefail
 shopt -s nullglob
 
-DRY=0 DEEP=0 NUKE_COLIMA=0
+DRY=0 DEEP=0 NUKE_COLIMA=0 SKIP_IF_BUSY=0
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY=1 ;;
     --deep) DEEP=1 ;;
     --nuke-colima) NUKE_COLIMA=1 ;;
+    --skip-if-ci-busy) SKIP_IF_BUSY=1 ;;
     -h|--help) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 0 ;;
     *) echo "unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
@@ -73,6 +75,11 @@ app_cache() {
   nuke "$@"
 }
 
+if (( SKIP_IF_BUSY )) && running "Runner.Worker"; then
+  echo "$(date): a GitHub Actions job is running; skipping cleanup"
+  exit 0
+fi
+
 echo "Cleaning caches for $(whoami)$( (( DRY )) && echo ' (dry run)')$( (( DEEP )) && echo ' (deep)')"
 
 section "Go"
@@ -112,6 +119,9 @@ nuke "$CACHES/colima"
 for updater in "$CACHES"/*.ShipIt "$CACHES"/*-updater; do nuke "$updater"; done
 
 section "Docker / Colima"
+# colima-on-ssd.zsh only loads in interactive shells, so find the SSD copy here too (e.g. under sudo -iu).
+SSD_COLIMA="/Volumes/Dev/colima/$(id -un)"
+[[ -z "${COLIMA_HOME:-}" && -d "$SSD_COLIMA" ]] && export COLIMA_HOME="$SSD_COLIMA"
 COLIMA_DIR="${COLIMA_HOME:-$HOME/.colima}"
 if have colima; then
   if (( NUKE_COLIMA )); then

@@ -15,4 +15,5 @@ unset ZSH_DISABLE_COMPFIX
 
 export PATH="$HOME/.cargo/bin:$PATH"
 
+[ -r /Users/Shared/colima-on-ssd.zsh ] && source /Users/Shared/colima-on-ssd.zsh
 [ -r /Users/Shared/disk-space-warning.zsh ] && source /Users/Shared/disk-space-warning.zsh
