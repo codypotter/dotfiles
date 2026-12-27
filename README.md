@@ -68,6 +68,14 @@ Then run the cleanup from that account (for example after `sudo su - codywork`):
 
 ## One-time SSD and runner setup
 
+First, create the `Dev` volume on the SSD, capped at 200 GB. The SSD must already be formatted as APFS. This adds a volume next to any existing ones without erasing them. Find the SSD's APFS container with `diskutil list external` (it's the "synthesized" disk, such as `disk5`), then:
+
+```bash
+diskutil apfs addVolume disk5 APFS Dev -quota 200g   # replace disk5 with your container
+```
+
+Then set up the folders and the weekly cleanup:
+
 ```bash
 sudo diskutil enableOwnership /Volumes/Dev
 for u in codywork codypotter; do sudo install -d -o $u -g staff -m 700 /Volumes/Dev/colima/$u; done
